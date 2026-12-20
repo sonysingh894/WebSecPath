@@ -1,0 +1,8 @@
+JWT from login response (header.payload.signature), payload Base64-decoded:
+{"typ":"JWT","alg":"RS256"}.{"data":{"id":24,"email":"test@test.com",
+"password":"12bce374e7be15142e8172f668da00d8","role":"customer",...}}
+
+Finding: The JWT payload includes the user's password hash, readable via
+simple Base64 decoding (no cracking needed). JWTs are signed, not encrypted,
+so anyone who intercepts or stores this token (browser history, proxy logs,
+server logs) can read the password hash directly.

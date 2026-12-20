@@ -1,0 +1,22 @@
+Target: http://jshop.local:3000/ftp (no authentication required)
+
+Files tested:
+- legal.md       -> 200 OK, readable (placeholder text)
+- acquisitions.md -> 200 OK, readable, labeled "CONFIDENTIAL! Do not distribute!"
+                      describes business acquisition plans
+- announcement_encrypted.md -> 200 OK, content appears encrypted/encoded
+                      (large numeric blocks, not plain text)
+- package.json.bak -> 403 Forbidden, "Only .md and .pdf files are allowed!"
+- eastere.gg       -> 403 Forbidden, same filter message
+- suspicious_errors.yml -> 403 Forbidden, same filter message
+- incident-support.kdbx -> downloaded successfully (200), despite the
+  stated .md/.pdf-only filter -> filter bypass
+
+Finding 1: /ftp directory is exposed without authentication to any visitor.
+Finding 2: A document marked "confidential" is publicly readable.
+Finding 3: The file-extension filter blocking non-md/pdf files can be
+bypassed, as shown by the successful download of a sensitive .kdbx
+(password database) file.
+Finding 4 (parked, not tested): announcement_encrypted.md appears to be
+encrypted data, possibly decryptable using logic from encrypt.pyc -
+potential attack-chain lead for future investigation.

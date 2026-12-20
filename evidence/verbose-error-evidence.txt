@@ -1,0 +1,14 @@
+Request: GET /api
+Response: 500 Internal Server Error
+
+Body includes:
+- Application name and framework: "OWASP Juice Shop (Express ^4.22.1)"
+- Internal file paths: /juice-shop/build/routes/angular.js,
+  /juice-shop/build/lib/utils.js, /juice-shop/build/lib/insecurity.js
+- Full Node.js/Express internal call stack
+
+Finding: The application returns detailed stack traces to the client on
+error, revealing the backend framework, version, and internal file
+structure. This information helps an attacker fingerprint the technology
+stack and plan further attacks (e.g., searching for known CVEs matching
+the Express version).

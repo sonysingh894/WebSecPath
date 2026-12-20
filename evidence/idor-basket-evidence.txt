@@ -1,0 +1,9 @@
+Request (as test@test.com, UserId 24, own basket id 6):
+GET /rest/basket/1 HTTP/1.1
+Host: jshop.local:3000
+Authorization: Bearer <own token, see login capture>
+
+Response: 200 OK
+Returned basket belonging to UserId: 1 (not the requesting user, UserId 24).
+Basket contents: Apple Juice x2, Orange Juice x3, Eggfruit Juice x1.
+No ownership check performed by the server.
